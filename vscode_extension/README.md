@@ -1,12 +1,11 @@
-# Vulkan Hover Docs
+# Vulkan & OpenGL Hover Docs
 
-This extension provides hover documentation for Vulkan API based on the official Khronos Group man pages for Vulkan.
+Hover over Vulkan or desktop OpenGL symbols in C or C++ to see the official Khronos documentation right in VS Code. It works offline.
 
-## Features
+### Example
 
 ![preview](https://github.com/ivirtex/vulkan-hover-docs/blob/master/vscode_extension/images/screenshot.png?raw=true)
 
 ## Known Issues
 
-- Doesn't work with Vulkan C++ bindings due to naming differences, which are not easily detectable and can resolve to multiple Vulkan functions e.g.
-`commandBuffer.buildAccelerationStructuresKHR` could be matched to `vkCmdBuildAccelerationStructuresKHR` or `vkBuildAccelerationStructuresKHR`.
+Vulkan C++ bindings aren't supported. A method like `commandBuffer.buildAccelerationStructuresKHR` can match more than one Vulkan function.

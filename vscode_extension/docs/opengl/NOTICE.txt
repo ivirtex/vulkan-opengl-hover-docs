@@ -1,0 +1,513 @@
+Adapted and abridged as Markdown by ivirtex and contributors on 2026-12-15.
+OpenGL-Registry 6af574a14089ccfee87efe230ebcdd8742859813
+OpenGL-Refpages 4bdf67a73d040f79bd7b087f5c1e588809e1f329
+
+OpenGL-Registry/xml/gl.xml
+https://github.com/KhronosGroup/OpenGL-Registry
+Copyright 2013-2026 The Khronos Group Inc.
+See Apache-2.0.txt.
+
+OpenGL desktop reference pages
+https://github.com/KhronosGroup/OpenGL-Refpages
+Open Publication License v1.0: https://opencontent.org/openpub/
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2010-2014 Khronos Group. This document is licensed under the SGI Free Software B License. For details, see https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glActiveTexture.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindTexture.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBlendColor.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBlendEquation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBlendFunc.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClear.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearColor.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearDepth.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearStencil.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glColorMask.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompressedTexSubImage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompressedTexSubImage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompressedTexSubImage3D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCullFace.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteTextures.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDepthFunc.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDepthRange.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawArrays.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElements.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawRangeElements.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFinish.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFlush.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFrontFace.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenTextures.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGet.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetString.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetTexImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetTexLevelParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetTexParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glHint.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsEnabled.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsTexture.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glLineWidth.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glLogicOp.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawArrays.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawElements.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPixelStore.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPointParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPointSize.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPolygonMode.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPolygonOffset.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPolygonOffsetClamp.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glReadPixels.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glSampleCoverage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glScissor.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glStencilFunc.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glStencilMask.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glStencilOp.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexSubImage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexSubImage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexSubImage3D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glViewport.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2010-2014 Khronos Group. This document is licensed under the SGI Free Software B License. For details, see https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetCompressedTexImage.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2010-2014 Khronos Group. This document is licensed under the SGI This document is licensed under the SGI Free Software B License. For details, see https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDepthMask.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetError.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2010-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBlendEquationSeparate.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2010-2018 Khronos Group. This document is licensed under the SGI Free Software B License. For details, see https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBlendFuncSeparate.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2011-2014 Khronos Group. This document is licensed under the SGI Free Software B License. For details, see https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompressedTexImage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompressedTexImage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompressedTexImage3D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glEnable.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glReadBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexImage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexImage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexImage3D.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. Copyright © 2012-2014 Khronos Group. This document is licensed under the SGI Free Software B License. For details, see https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyTexImage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyTexImage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyTexSubImage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyTexSubImage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyTexSubImage3D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexParameter.xhtml
+
+Copyright © 1991-2006 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt.
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glAccum.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glAlphaFunc.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glAreTexturesResident.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glArrayElement.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glBegin.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glBitmap.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glCallList.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glCallLists.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glClearAccum.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glClearIndex.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glClientActiveTexture.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glClipPlane.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glColor.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glColorMaterial.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glColorPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glCopyPixels.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glDeleteLists.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glDrawPixels.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glEdgeFlag.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glEdgeFlagPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glEnableClientState.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glEvalCoord.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glEvalMesh.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glEvalPoint.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFeedbackBuffer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFog.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFogCoord.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFogCoordPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFrustum.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGenLists.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetClipPlane.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetLight.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetMap.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetMaterial.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetPixelMap.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetPolygonStipple.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetTexEnv.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glGetTexGen.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glIndex.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glIndexMask.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glIndexPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glInitNames.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glInterleavedArrays.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glIsList.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLight.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLightModel.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLineStipple.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glListBase.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLoadIdentity.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLoadMatrix.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLoadName.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glLoadTransposeMatrix.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMap1.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMap2.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMapGrid.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMaterial.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMatrixMode.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMultMatrix.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMultTransposeMatrix.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glMultiTexCoord.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glNewList.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glNormal.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glNormalPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glOrtho.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPassThrough.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPixelMap.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPixelTransfer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPixelZoom.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPolygonStipple.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPrioritizeTextures.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPushAttrib.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPushClientAttrib.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPushMatrix.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glPushName.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRasterPos.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRect.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRenderMode.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRotate.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glScale.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glSecondaryColor.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glSecondaryColorPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glSelectBuffer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glShadeModel.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTexCoord.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTexCoordPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTexEnv.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTexGen.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTranslate.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glVertex.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glVertexPointer.xml
+https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glWindowPos.xml
+
+Copyright © 2003-2005 3Dlabs Inc. Ltd. Copyright © 2010-2014 Khronos Group This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveUniform.xhtml
+
+Copyright © 2003-2005 3Dlabs Inc. Ltd. Copyright © 2010-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glAttachShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindAttribLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompileShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDetachShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawBuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glEnableVertexAttribArray.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveAttrib.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetAttachedShaders.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetAttribLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramInfoLog.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetShaderInfoLog.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetShaderSource.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetUniform.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetUniformLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetVertexAttrib.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetVertexAttribPointerv.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsShader.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glLinkProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glProgramUniform.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glShaderSource.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUniform.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUseProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glValidateProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttrib.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttribPointer.xhtml
+
+Copyright © 2005 Addison-Wesley. Copyright © 2010-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBeginQuery.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBufferData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBufferSubData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteBuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteQueries.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenBuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenQueries.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetBufferParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetQueryObject.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetQueryiv.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsQuery.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMapBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUnmapBuffer.xhtml
+
+Copyright © 2005 Addison-Wesley. Copyright © 2011-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetBufferPointerv.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetBufferSubData.xhtml
+
+Copyright © 2006 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glStencilFuncSeparate.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glStencilMaskSeparate.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glStencilOpSeparate.xhtml
+
+Copyright © 2010 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawElementsBaseVertex.xhtml
+
+Copyright © 2010-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glActiveShaderProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBeginConditionalRender.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBeginQueryIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBeginTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindBufferBase.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindBufferRange.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindFragDataLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindFragDataLocationIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindFramebuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindProgramPipeline.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindRenderbuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindSampler.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindVertexArray.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBlitFramebuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCheckFramebufferStatus.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClampColor.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClientWaitSync.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyBufferSubData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateShaderProgram.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteFramebuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteProgramPipelines.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteRenderbuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteSamplers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteSync.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteTransformFeedbacks.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteVertexArrays.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDepthRangeArray.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDepthRangeIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawArraysIndirect.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawArraysInstanced.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElementsBaseVertex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElementsIndirect.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElementsInstanced.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElementsInstancedBaseVertex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawRangeElementsBaseVertex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawTransformFeedbackInstanced.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawTransformFeedbackStream.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawTransformFeedbackStreamInstanced.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFenceSync.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFlushMappedBufferRange.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFramebufferRenderbuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFramebufferTexture.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFramebufferTextureLayer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenFramebuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenProgramPipelines.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenRenderbuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenSamplers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenTransformFeedbacks.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenVertexArrays.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenerateMipmap.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveSubroutineName.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveSubroutineUniform.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveSubroutineUniformName.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveUniformBlock.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveUniformBlockName.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveUniformName.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetFragDataIndex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetFragDataLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetFramebufferAttachmentParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetMultisample.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramBinary.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramPipeline.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramPipelineInfoLog.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramStage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetQueryIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetRenderbufferParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetSamplerParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetShaderPrecisionFormat.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetSubroutineIndex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetSubroutineUniformLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetSync.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetTransformFeedbackVarying.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetUniformBlockIndex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetUniformIndices.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetUniformSubroutine.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsFramebuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsProgramPipeline.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsRenderbuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsSampler.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsSync.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glIsVertexArray.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMapBufferRange.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawElementsIndirect.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawElementsIndirectCount.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPatchParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPauseTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPrimitiveRestartIndex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glProgramBinary.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glProgramParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glProvokingVertex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glQueryCounter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glReleaseShaderCompiler.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glRenderbufferStorage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glRenderbufferStorageMultisample.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glResumeTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glSampleMaski.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glSamplerParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glScissorArray.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glScissorIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glShaderBinary.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexImage2DMultisample.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexImage3DMultisample.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTransformFeedbackVaryings.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUniformBlockBinding.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUniformSubroutines.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUseProgramStages.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glValidateProgramPipeline.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttribDivisor.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glViewportArray.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glViewportIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glWaitSync.xhtml
+
+Copyright © 2011-2014 Khronos Group This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveUniformsiv.xhtml
+
+Copyright © 2011-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindImageTexture.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearBufferData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawArraysInstancedBaseInstance.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElementsInstancedBaseInstance.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElementsInstancedBaseVertexBaseInstance.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetActiveAtomicCounterBufferiv.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMemoryBarrier.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMinSampleShading.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexStorage1D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexStorage2D.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexStorage3D.xhtml
+
+Copyright © 2011-2018 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetInternalformat.xhtml
+
+Copyright © 2012-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawArraysIndirect.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glMultiDrawArraysIndirectCount.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexBufferRange.xhtml
+
+Copyright © 2013-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindBuffersBase.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindBuffersRange.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindImageTextures.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindSamplers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindTextures.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearTexImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearTexSubImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCopyImageSubData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDebugMessageCallback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDebugMessageControl.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDebugMessageInsert.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDispatchCompute.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDispatchComputeIndirect.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glFramebufferParameteri.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetDebugMessageLog.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetObjectLabel.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetObjectPtrLabel.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramInterface.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramResource.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramResourceIndex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramResourceLocation.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramResourceLocationIndex.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetProgramResourceName.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glInvalidateBufferData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glInvalidateBufferSubData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glInvalidateTexImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glInvalidateTexSubImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glObjectLabel.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glObjectPtrLabel.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPopDebugGroup.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPushDebugGroup.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexStorage2DMultisample.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexStorage3DMultisample.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTextureView.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttribBinding.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttribFormat.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexBindingDivisor.xhtml
+
+Copyright © 2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. https://opencontent.org/openpub/.
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindTextureUnit.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindVertexBuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindVertexBuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBufferStorage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClearBufferSubData.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glClipControl.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateBuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateFramebuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateProgramPipelines.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateQueries.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateRenderbuffers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateSamplers.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateTextures.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateTransformFeedbacks.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCreateVertexArrays.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetCompressedTextureSubImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetFramebufferParameter.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetGraphicsResetStatus.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetPointerv.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetTextureSubImage.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetTransformFeedback.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetVertexArrayIndexed.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetVertexArrayiv.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glInvalidateFramebuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glInvalidateSubFramebuffer.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glShaderStorageBlockBinding.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTextureBarrier.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTransformFeedbackBufferBase.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTransformFeedbackBufferRange.xhtml
+https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexArrayElementBuffer.xhtml
+
+KHRONOS NOTE: the SGI Free Software License B was originally hosted by
+Silicon Graphics, Inc. at http://oss.sgi.com/projects/FreeB/ . SGI was
+eventually acquired by Hewlett-Packard Corporation, and that website is
+longer accessible.
+
+Khronos has downloaded the last available version of the license from the
+Internet Archive snapshot taken February 15, 2017, at URL
+https://web.archive.org/web/20170215084416/http://oss.sgi.com/projects/FreeB/
+
+The text of the license from that snapshot is included below and is believed
+to be correct. The website asserts that "Other than the added option to
+refer to the License's website, the terms of the version 2.0 License are
+identical to the terms of the X11 license.")
+
+---------------------------------------------------------
+
+SGI FREE SOFTWARE LICENSE B (Version 2.0, Sept. 18, 2008)
+
+Copyright (C) [dates of first publication] Silicon Graphics, Inc. All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to
+whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice including the dates of first publication and either this
+permission notice or a reference to http://oss.sgi.com/projects/FreeB/ shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL SILICON GRAPHICS, INC. BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+Except as contained in this notice, the name of Silicon Graphics, Inc. shall not be used in
+advertising or otherwise to promote the sale, use or other dealings in this Software
+without prior written authorization from Silicon Graphics, Inc.

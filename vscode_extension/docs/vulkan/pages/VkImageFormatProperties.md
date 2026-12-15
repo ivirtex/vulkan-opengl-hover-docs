@@ -1,0 +1,51 @@
+[**VkImageFormatProperties**](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageFormatProperties.html) — Structure specifying an image format properties
+
+The `VkImageFormatProperties` structure is defined as:
+
+```c
+// Provided by VK_VERSION_1_0
+typedef struct VkImageFormatProperties {
+    VkExtent3D maxExtent;
+    uint32_t maxMipLevels;
+    uint32_t maxArrayLayers;
+    VkSampleCountFlags sampleCounts;
+    VkDeviceSize maxResourceSize;
+} VkImageFormatProperties;
+```
+
+## Members
+
+- `maxExtent` are the maximum image dimensions. See the [Allowed Extent Values](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-extentperimagetype) section below for how these values are constrained by `type`.
+- `maxMipLevels` is the maximum number of mipmap levels. `maxMipLevels` **must** be equal to the number of levels in the complete mipmap chain based on the `maxExtent.width`, `maxExtent.height`, and `maxExtent.depth`, except when one of the following conditions is true, in which case it **may** instead be `1`:
+
+  - `vkGetPhysicalDeviceImageFormatProperties`::`tiling` was [VK\_IMAGE\_TILING\_LINEAR](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageTiling.html)
+  - [VkPhysicalDeviceImageFormatInfo2](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceImageFormatInfo2.html)::`tiling` was [VK\_IMAGE\_TILING\_DRM\_FORMAT\_MODIFIER\_EXT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageTiling.html)
+  - the [VkPhysicalDeviceImageFormatInfo2](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceImageFormatInfo2.html)::`pNext` chain included a [VkPhysicalDeviceExternalImageFormatInfo](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExternalImageFormatInfo.html) structure with a handle type included in the `handleTypes` member for which mipmap image support is not required
+  - image `format` is one of the [formats that require a sampler Y′CBCR conversion](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion)
+  - `flags` contains [VK\_IMAGE\_CREATE\_SUBSAMPLED\_BIT\_EXT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateFlagBits.html)
+- If the [VK\_NV\_ycbcr\_image\_mipmaps](https://docs.vulkan.org/refpages/latest/refpages/source/VK_NV_ycbcr_image_mipmaps.html) extension is supported and image `format` is one of the [formats that require a sampler Y′CBCR conversion](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion), `maxMipLevels` **may** instead be any value from `1` to the number of levels in the complete mipmap chain, inclusive. A value of N indicates that, when the [`ycbcrImageMipmaps`](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-ycbcrImageMipmaps) feature is enabled, images **can** be created with each `mipLevels` value from `1` through N, subject to the [Image Creation Limits](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-creation-limits), to the number of levels in the complete mipmap chain for the image extent, and to any other valid usage statement constraining `mipLevels`.
+
+  > For example, an implementation that supports only levels `0` and `1` reports `maxMipLevels` as `2`, while one that supports levels `0` through `2` reports it as `3`. An application requests the exact number of levels to create with [VkImageCreateInfo](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateInfo.html)::`mipLevels`. The number of levels in the complete mipmap chain for the requested image extent, which is the same as for an image of any other format with that extent, as described in [https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-mip-level-sizing-ycbcr](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-mip-level-sizing-ycbcr), is a further limit.
+- If the [VK\_NV\_ycbcr\_image\_mipmaps](https://docs.vulkan.org/refpages/latest/refpages/source/VK_NV_ycbcr_image_mipmaps.html) extension is supported and image `format` is one of the [formats that require a sampler Y′CBCR conversion](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion), `maxMipLevels` **must** be the same for any two supported combinations of image parameters that are identical except for which of [VK\_IMAGE\_USAGE\_TRANSFER\_SRC\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html), [VK\_IMAGE\_USAGE\_TRANSFER\_DST\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html), [VK\_IMAGE\_USAGE\_HOST\_TRANSFER\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html), [VK\_IMAGE\_USAGE\_SAMPLED\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html), [VK\_IMAGE\_USAGE\_STORAGE\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html), [VK\_IMAGE\_USAGE\_COLOR\_ATTACHMENT\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html), and [VK\_IMAGE\_USAGE\_INPUT\_ATTACHMENT\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageUsageFlagBits.html) `usage` includes, and which of [VK\_IMAGE\_CREATE\_MUTABLE\_FORMAT\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateFlagBits.html) and [VK\_IMAGE\_CREATE\_EXTENDED\_USAGE\_BIT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateFlagBits.html) `flags` includes.
+
+  > Adding or removing transfer, sampled, storage, and color or input attachment usages therefore does not change the number of mip levels an image **can** be created with, whether or not the image also has video coding usages, and neither do the flags that [image views of individual planes](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view) need. Every mip level of such an image, level `0` included, is accessible to graphics and compute operations through image views that select one mip level and one array layer, as described for [VkImageViewCreateInfo](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageViewCreateInfo.html). `maxArrayLayers` bounds [VkImageCreateInfo](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateInfo.html)::`arrayLayers` independently of `mipLevels`, so the same applies to every array layer of an image with more than one array layer.
+- `maxArrayLayers` is the maximum number of array layers. `maxArrayLayers` **must** be no less than [VkPhysicalDeviceLimits](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceLimits.html)::`maxImageArrayLayers`, except when one of the following conditions is true, in which case it **may** instead be `1`:
+
+  - `tiling` is [VK\_IMAGE\_TILING\_LINEAR](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageTiling.html)
+  - `tiling` is [VK\_IMAGE\_TILING\_OPTIMAL](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageTiling.html) and `type` is [VK\_IMAGE\_TYPE\_3D](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageType.html)
+  - `format` is one of the [formats that require a sampler Y′CBCR conversion](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion)
+- If `tiling` is [VK\_IMAGE\_TILING\_DRM\_FORMAT\_MODIFIER\_EXT](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageTiling.html), then `maxArrayLayers` **must** not be 0.
+- `sampleCounts` is a bitmask of [VkSampleCountFlagBits](https://docs.vulkan.org/refpages/latest/refpages/source/VkSampleCountFlagBits.html) specifying all the supported sample counts for this image as described [below](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-supported-sample-counts).
+- `maxResourceSize` is an upper bound on the total image size in bytes, inclusive of all image subresources. Implementations **may** have an address space limit on total size of a resource, which is advertised by this property. `maxResourceSize` **must** be at least 231.
+
+## Description
+
+> There is no mechanism to query the size of an image before creating it, to compare that size against `maxResourceSize`. If an application attempts to create an image that exceeds this limit, the creation will fail and [vkCreateImage](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateImage.html) will return [VK\_ERROR\_OUT\_OF\_DEVICE\_MEMORY](https://docs.vulkan.org/refpages/latest/refpages/source/VkResult.html). While the advertised limit **must** be at least 231, it **may** not be possible to create an image that approaches that size, particularly for [VK\_IMAGE\_TYPE\_1D](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageType.html).
+
+If the combination of parameters to `vkGetPhysicalDeviceImageFormatProperties` is not supported by the implementation for use in [vkCreateImage](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateImage.html), then all members of `VkImageFormatProperties` will be filled with zero.
+
+> Filling `VkImageFormatProperties` with zero for unsupported formats is an exception to the usual rule that output structures contain [poison](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-poison) on error. This exception was unintentional, but is preserved for backwards compatibility.
+
+## See Also
+
+[VK\_VERSION\_1\_0](https://docs.vulkan.org/refpages/latest/refpages/source/VK_VERSION_1_0.html), [VkDeviceSize](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceSize.html), [VkExtent3D](https://docs.vulkan.org/refpages/latest/refpages/source/VkExtent3D.html), [VkExternalImageFormatPropertiesNV](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalImageFormatPropertiesNV.html), [VkImageFormatProperties2](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageFormatProperties2.html), [VkSampleCountFlags](https://docs.vulkan.org/refpages/latest/refpages/source/VkSampleCountFlags.html), [vkGetPhysicalDeviceImageFormatProperties](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceImageFormatProperties.html)

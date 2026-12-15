@@ -1,0 +1,47 @@
+[**VkRayTracingShaderGroupCreateInfoKHR**](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupCreateInfoKHR.html) — Structure specifying shaders in a shader group
+
+The `VkRayTracingShaderGroupCreateInfoKHR` structure is defined as:
+
+```c
+// Provided by VK_KHR_ray_tracing_pipeline
+typedef struct VkRayTracingShaderGroupCreateInfoKHR {
+    VkStructureType sType;
+    const void* pNext;
+    VkRayTracingShaderGroupTypeKHR type;
+    uint32_t generalShader;
+    uint32_t closestHitShader;
+    uint32_t anyHitShader;
+    uint32_t intersectionShader;
+    const void* pShaderGroupCaptureReplayHandle;
+} VkRayTracingShaderGroupCreateInfoKHR;
+```
+
+## Members
+
+- `sType` is a [VkStructureType](https://docs.vulkan.org/refpages/latest/refpages/source/VkStructureType.html) value identifying this structure.
+- `pNext` is `NULL` or a pointer to a structure extending this structure.
+- `type` is the type of hit group specified in this structure.
+- `generalShader` is the index of the ray generation, miss, or callable shader from [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` in the group if the shader group has `type` of [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_GENERAL\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html), and [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html) otherwise.
+- `closestHitShader` is the optional index of the closest hit shader from [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` in the group if the shader group has `type` of [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_TRIANGLES\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html) or [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_PROCEDURAL\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html), and [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html) otherwise.
+- `anyHitShader` is the optional index of the any-hit shader from [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` in the group if the shader group has `type` of [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_TRIANGLES\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html) or [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_PROCEDURAL\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html), and [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html) otherwise.
+- `intersectionShader` is the index of the intersection shader from [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` in the group if the shader group has `type` of [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_PROCEDURAL\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html), and [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html) otherwise.
+- `pShaderGroupCaptureReplayHandle` is `NULL` or a pointer to replay information for this shader group queried from [vkGetRayTracingCaptureReplayShaderGroupHandlesKHR](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRayTracingCaptureReplayShaderGroupHandlesKHR.html), as described in [Ray Tracing Capture Replay](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#ray-tracing-capture-replay). Ignored if [VkPhysicalDeviceRayTracingPipelineFeaturesKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceRayTracingPipelineFeaturesKHR.html)::`rayTracingPipelineShaderGroupHandleCaptureReplay` is [VK\_FALSE](https://docs.vulkan.org/refpages/latest/refpages/source/VK_FALSE.html).
+
+## Description
+
+If the pipeline is created with [VK\_PIPELINE\_CREATE\_LIBRARY\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCreateFlagBits.html) and the [pipelineLibraryGroupHandles](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-pipelineLibraryGroupHandles) feature is enabled, `pShaderGroupCaptureReplayHandle` is inherited by all pipelines which link against this pipeline and remains bitwise identical for any pipeline which references this pipeline library.
+
+### Valid Usage
+
+- If `type` is [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_GENERAL\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html) then `generalShader` **must** be a valid index into the list of shaders, formed by shaders in [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` and the shaders imported from pipeline libraries, referring to a shader of [VK\_SHADER\_STAGE\_RAYGEN\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStageFlagBits.html), [VK\_SHADER\_STAGE\_MISS\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStageFlagBits.html), or [VK\_SHADER\_STAGE\_CALLABLE\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStageFlagBits.html)
+- If `type` is [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_GENERAL\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html) then `closestHitShader`, `anyHitShader`, and `intersectionShader` **must** be [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html)
+- If `type` is [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_PROCEDURAL\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html) then `intersectionShader` **must** be a valid index into the list of shaders, formed by shaders in [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` and the shaders imported from pipeline libraries, referring to a shader of [VK\_SHADER\_STAGE\_INTERSECTION\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStageFlagBits.html)
+- If `type` is [VK\_RAY\_TRACING\_SHADER\_GROUP\_TYPE\_TRIANGLES\_HIT\_GROUP\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeNV.html) then `intersectionShader` **must** be [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html)
+- `closestHitShader` **must** be either [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html) or a valid index into the list of shaders, formed by shaders in [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` and the shaders imported from pipeline libraries, referring to a shader of [VK\_SHADER\_STAGE\_CLOSEST\_HIT\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStageFlagBits.html)
+- `anyHitShader` **must** be either [VK\_SHADER\_UNUSED\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SHADER_UNUSED_KHR.html) or a valid index into the list of shaders, formed by shaders in [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html)::`pStages` and the shaders imported from pipeline libraries, referring to a shader of [VK\_SHADER\_STAGE\_ANY\_HIT\_BIT\_KHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStageFlagBits.html)
+- If [VkPhysicalDeviceRayTracingPipelineFeaturesKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceRayTracingPipelineFeaturesKHR.html)::`rayTracingPipelineShaderGroupHandleCaptureReplayMixed` is [VK\_FALSE](https://docs.vulkan.org/refpages/latest/refpages/source/VK_FALSE.html) then `pShaderGroupCaptureReplayHandle` **must** not be provided if it has not been provided on a previous call to ray tracing pipeline creation
+- If [VkPhysicalDeviceRayTracingPipelineFeaturesKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceRayTracingPipelineFeaturesKHR.html)::`rayTracingPipelineShaderGroupHandleCaptureReplayMixed` is [VK\_FALSE](https://docs.vulkan.org/refpages/latest/refpages/source/VK_FALSE.html) then the caller **must** guarantee that no ray tracing pipeline creation commands with `pShaderGroupCaptureReplayHandle` provided execute simultaneously with ray tracing pipeline creation commands without `pShaderGroupCaptureReplayHandle` provided
+
+## See Also
+
+[VK\_KHR\_ray\_tracing\_pipeline](https://docs.vulkan.org/refpages/latest/refpages/source/VK_KHR_ray_tracing_pipeline.html), [VkRayTracingPipelineCreateInfoKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingPipelineCreateInfoKHR.html), [VkRayTracingShaderGroupTypeKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkRayTracingShaderGroupTypeKHR.html), [VkStructureType](https://docs.vulkan.org/refpages/latest/refpages/source/VkStructureType.html)

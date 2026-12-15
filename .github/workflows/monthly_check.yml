@@ -1,152 +1,80 @@
-name: Monthly check
+name: Monthly Vulkan and OpenGL documentation
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 1 * *'  # Every month on the 1st at midnight
+    - cron: '17 0 1 * *' # First day of each month, UTC
+
+concurrency: update-vulkan-docs
 
 jobs:
-  check_for_updates:
-    name: Check for Vulkan spec updates
+  update:
     runs-on: ubuntu-latest
-    outputs:
-      should_run_gen: ${{ steps.version_compare.outputs.should_run_gen }}
-      latest_version: ${{ steps.extract_spec_version.outputs.latest_version }}
-    steps:
-      - name: Checkout Vulkan-Docs repository
-        uses: actions/checkout@v4
-        with:
-          repository: KhronosGroup/Vulkan-Docs
-        
-      - id: extract_spec_version
-        name: Extract latest spec version
-        run: |
-          latest_version=$(grep -oP 'Vulkan \d+\.\d+\.\d+' ChangeLog.adoc | head -1 | awk '{print $2}')
-          echo "LATEST_VERSION=$latest_version" >> $GITHUB_OUTPUT
-          echo "Latest Vulkan spec version: $LATEST_VERSION"
-
-      - name: Checkout current repository
-        uses: actions/checkout@v4
-      
-      - id: version_compare
-        name: Compare with stored version
-        env: 
-          LATEST_VERSION: ${{ steps.extract_spec_version.outputs.LATEST_VERSION }}
-        run: |
-          if [ -f vscode_extension/docs/.last_update ]; then
-            LAST_VERSION=$(cat vscode_extension/docs/.last_update)
-          else
-            LAST_VERSION=""
-          fi
-
-          echo "Last stored version: $LAST_VERSION"
-          echo "Latest version: $LATEST_VERSION"
-
-          if [ "$LAST_VERSION" != "$LATEST_VERSION" ]; then
-            echo "Current Vulkan spec version is different from the last stored version."
-            echo "should_run_gen=true" >> $GITHUB_OUTPUT
-          else
-            echo "No new Vulkan spec version found."
-            echo "should_run_gen=false" >> $GITHUB_OUTPUT
-          fi
-
-  build_docs_generator:
-    name: Build docs_generator
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: docs_generator
-    needs: check_for_updates
-    if: needs.check_for_updates.outputs.should_run_gen == 'true'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.24.4'
-
-      - name: Install dependencies
-        run: go get .
-
-      - name: Build docs_generator
-        run: go build -o docs_generator
-
-      - name: Upload docs_generator binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: docs_generator_binary
-          path: docs_generator/docs_generator
-        
-  run_docs_generator:
-    name: Run docs_generator and commit changes
-    runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
-      contents: write  # Allow writing to the repository
-      pull-requests: write  # Allow creating pull requests
-    needs: [check_for_updates, build_docs_generator]
-    if: needs.check_for_updates.outputs.should_run_gen == 'true'
-    env:
-      LATEST_VERSION: ${{ needs.check_for_updates.outputs.latest_version }}
-      GH_TOKEN: ${{ github.token }}
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
         with:
-          node-version: '20'
-
-      - name: Download docs_generator binary
-        uses: actions/download-artifact@v4
+          go-version-file: docs_generator/go.mod
+          cache-dependency-path: docs_generator/go.sum
+      - uses: actions/setup-node@v6
         with:
-          name: docs_generator_binary
-          path: docs_generator
+          node-version: '22'
 
-      - name: Make docs_generator executable
-        run: chmod +x docs_generator/docs_generator
+      - name: Test the converter
+        working-directory: docs_generator
+        run: go test -race ./...
 
-      - name: Run docs_generator
-        run: ./docs_generator/docs_generator generate https://registry.khronos.org/vulkan/specs/latest/man/html/ --path vscode_extension/docs
+      - name: Build reference pages from the latest Vulkan-Docs release
+        working-directory: docs_generator
+        run: go run . vulkan --skip-current=${{ github.event_name == 'schedule' }} --path ../vscode_extension/docs/vulkan
 
-      - name: Delete docs_generator binary
-        run: rm docs_generator/docs_generator
+      - name: Build desktop OpenGL hovers from the Khronos registry and reference pages
+        working-directory: docs_generator
+        run: go run . opengl --path ../vscode_extension/docs/opengl
 
-      - name: Save latest spec version
-        run: echo $LATEST_VERSION > vscode_extension/docs/.last_update
-
-      - name: Bump version in package.json
+      - name: Check for changes
+        id: docs
         run: |
-          cd vscode_extension
+          summary=""
+          if [[ -n "$(git status --porcelain -- vscode_extension/docs/vulkan)" ]]; then
+            summary="Vulkan $(cat vscode_extension/docs/vulkan/.last_update)"
+          fi
+          if [[ -n "$(git status --porcelain -- vscode_extension/docs/opengl)" ]]; then
+            summary="${summary:+$summary and }OpenGL $(cat vscode_extension/docs/opengl/.last_update)"
+          fi
+          echo "summary=$summary" >> "$GITHUB_OUTPUT"
+
+      - name: Test the extension and prepare the release
+        if: steps.docs.outputs.summary != ''
+        working-directory: vscode_extension
+        env:
+          SPEC: ${{ steps.docs.outputs.summary }}
+        run: |
+          npm ci
+          xvfb-run -a npm test
           npm version minor --no-git-tag-version
-          echo "New version: $(jq -r .version package.json)"
+          version=$(node -p "require('./package.json').version")
+          {
+            head -n 1 CHANGELOG.md
+            printf '\n## %s - %s\n\n- Updated %s documentation.\n' "$version" "$(date -u +%F)" "$SPEC"
+            tail -n +2 CHANGELOG.md
+          } > CHANGELOG.tmp
+          mv CHANGELOG.tmp CHANGELOG.md
 
-      - name: Update CHANGELOG.md
-        run: |
-          cd vscode_extension
-          version=$(jq -r .version package.json)
-          date=$(date '+%Y-%m-%d')
-          changelog="- Updated documentation to version $LATEST_VERSION"
-          tmpfile=$(mktemp)
-          { head -n 1 CHANGELOG.md; echo -e "\n## $version - $date\n"; echo "$changelog"; tail -n +2 CHANGELOG.md; } > "$tmpfile"
-          mv "$tmpfile" CHANGELOG.md
-
-      - name: Commit changes
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git switch -c update-vulkan-docs
-          git add --all
-          git commit -m "Update Vulkan documentation to version $LATEST_VERSION" || echo "No changes to commit"
-          git push origin update-vulkan-docs --force
-
-      - name: Close stale pull requests
-        run: |
-          gh pr list --state open --label documentation | while read -r pr; do
-            pr_number=$(echo "$pr" | awk '{print $1}')
-            gh pr close "$pr_number" --comment "Closing stale pull request."
-          done
-
-      - name: Create pull request
-        run: gh pr create
-          --title "Update Vulkan documentation to version $LATEST_VERSION"
-          --body "This PR updates the Vulkan documentation to version $LATEST_VERSION."
-          --base master
-          --head update-vulkan-docs
-          --label "documentation"
-      
+      - name: Create or refresh the documentation pull request
+        if: steps.docs.outputs.summary != ''
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        with:
+          branch: update-vulkan-docs
+          title: Update ${{ steps.docs.outputs.summary }} documentation
+          commit-message: Update ${{ steps.docs.outputs.summary }} documentation
+          body: Regenerated offline hovers for ${{ steps.docs.outputs.summary }} from Khronos sources. Each API records its version in `.last_update`. OpenGL source revisions are in `docs/opengl/NOTICE.txt`.
+          labels: documentation
+          add-paths: |
+            vscode_extension/docs
+            vscode_extension/package.json
+            vscode_extension/package-lock.json
+            vscode_extension/CHANGELOG.md

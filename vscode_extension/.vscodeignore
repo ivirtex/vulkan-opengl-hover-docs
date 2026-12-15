@@ -1,6 +1,8 @@
 .vscode/**
 .vscode-test/**
 src/**
+out/test/**
+out/hover_provider.js
 .gitignore
 .yarnrc
 vsc-extension-quickstart.md

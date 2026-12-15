@@ -1,5 +1,3 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
 
 import * as fs from 'fs';
@@ -7,32 +5,34 @@ import path from 'path';
 
 import { HoverProvider } from './hover_provider';
 
-const manPagesDir = "docs";
-
 export function activate(context: vscode.ExtensionContext) {
-	let manPagesPath = path.join(context.extensionPath, manPagesDir);
-	let symbolToManPagePath = createSymbolToManPagePathMap(manPagesPath);
-
-	let hoverProvider = vscode.languages.registerHoverProvider(['cpp', 'c'], new HoverProvider(symbolToManPagePath));
+	const docs = path.join(context.extensionPath, 'docs');
+	const vulkanPages = createVulkanPageMap(path.join(docs, 'vulkan'));
+	const provider = new HoverProvider(vulkanPages, docs);
+	const hoverProvider = vscode.languages.registerHoverProvider(['cpp', 'c'], provider);
 
 	context.subscriptions.push(hoverProvider);
 
-	console.log('[Vulkan Hover Docs] Extension activated.');
+	console.log('[Vulkan & OpenGL Hover Docs] Extension activated.');
 }
 
-export function createSymbolToManPagePathMap(dirPath: string): Map<string, string> {
-	let symbolToPagePathMap = new Map<string, string>();
+export function createVulkanPageMap(vulkanDir: string): Map<string, string> {
+	const pagesDir = path.join(vulkanDir, 'pages');
+	const pages = new Map<string, string>();
+	for (const file of fs.readdirSync(pagesDir)) {
+		if (file.endsWith('.md')) {
+			pages.set(file.slice(0, -3), path.join(pagesDir, file));
+		}
+	}
 
-	// Save paths to all symbols
-	fs.readdirSync(dirPath).forEach(symbol => {
-		let symbolPath = path.join(dirPath, symbol);
-
-		// Remove the file extension
-		symbol = symbol.replace('.md', '');
-		symbolToPagePathMap.set(symbol, symbolPath);
-	});
-
-	return symbolToPagePathMap;
+	const aliases: Record<string, string> = JSON.parse(fs.readFileSync(path.join(vulkanDir, 'aliases.json'), 'utf8'));
+	for (const [alias, name] of Object.entries(aliases)) {
+		const target = pages.get(name);
+		if (target) {
+			pages.set(alias, target);
+		}
+	}
+	return pages;
 }
 
 export function deactivate() { }
