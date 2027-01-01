@@ -2,7 +2,7 @@
 
 ## 1.8.0 - 2026-12-15
 
-- Added offline desktop OpenGL hovers for core functions, constants, flag bits and legacy functions. Updates automatically discover the latest desktop version.
+- Added offline desktop OpenGL hovers for core functions, constants, flag bits and legacy functions.
 - Renamed the extension to Vulkan & OpenGL Hover Docs. The extension ID remains `ivirtex.vulkan-hover-docs`.
 - Updated the bundled documentation to Vulkan 1.4.371.
 - Added offline hovers for enum values, 32-bit and 64-bit flags, and their aliases.

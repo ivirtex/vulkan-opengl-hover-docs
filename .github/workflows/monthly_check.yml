@@ -40,10 +40,10 @@ jobs:
         run: |
           summary=""
           if [[ -n "$(git status --porcelain -- vscode_extension/docs/vulkan)" ]]; then
-            summary="Vulkan $(cat vscode_extension/docs/vulkan/.last_update)"
+            summary="Vulkan documentation to version $(cat vscode_extension/docs/vulkan/.last_update)"
           fi
           if [[ -n "$(git status --porcelain -- vscode_extension/docs/opengl)" ]]; then
-            summary="${summary:+$summary and }OpenGL $(cat vscode_extension/docs/opengl/.last_update)"
+            summary="${summary:+$summary and }OpenGL documentation to version $(cat vscode_extension/docs/opengl/.last_update)"
           fi
           echo "summary=$summary" >> "$GITHUB_OUTPUT"
 
@@ -59,7 +59,7 @@ jobs:
           version=$(node -p "require('./package.json').version")
           {
             head -n 1 CHANGELOG.md
-            printf '\n## %s - %s\n\n- Updated %s documentation.\n' "$version" "$(date -u +%F)" "$SPEC"
+            printf '\n## %s - %s\n\n- Updated %s\n' "$version" "$(date -u +%F)" "$SPEC"
             tail -n +2 CHANGELOG.md
           } > CHANGELOG.tmp
           mv CHANGELOG.tmp CHANGELOG.md
@@ -69,9 +69,9 @@ jobs:
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           branch: update-vulkan-docs
-          title: Update ${{ steps.docs.outputs.summary }} documentation
-          commit-message: Update ${{ steps.docs.outputs.summary }} documentation
-          body: Regenerated offline hovers for ${{ steps.docs.outputs.summary }} from Khronos sources. Each API records its version in `.last_update`. OpenGL source revisions are in `docs/opengl/NOTICE.txt`.
+          title: Update ${{ steps.docs.outputs.summary }}
+          commit-message: Update ${{ steps.docs.outputs.summary }}
+          body: Updated ${{ steps.docs.outputs.summary }}. Offline hovers were regenerated from Khronos sources. Each API records its version in `.last_update`. OpenGL source revisions are in `docs/opengl/NOTICE.txt`.
           labels: documentation
           add-paths: |
             vscode_extension/docs
