@@ -2,12 +2,14 @@
 
 Transform feedback for specific transform feedback buffers is made inactive by calling:
 
+> This functionality is superseded by [VK\_EXT\_transform\_feedback](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_transform_feedback.html). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-transform-feedback) for more information.
+
 ```c
 // Provided by VK_KHR_device_address_commands with VK_EXT_transform_feedback
 void vkCmdEndTransformFeedback2EXT(
-    VkCommandBuffer commandBuffer,
-    uint32_t firstCounterRange,
-    uint32_t counterRangeCount,
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    firstCounterRange,
+    uint32_t                                    counterRangeCount,
     const VkBindTransformFeedbackBuffer2InfoEXT* pCounterInfos);
 ```
 

@@ -2,11 +2,13 @@
 
 To [dynamically set](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#pipelines-dynamic-state) the `rasterizationStream` state, call:
 
+> This functionality is superseded by [VK\_EXT\_transform\_feedback](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_transform_feedback.html). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-transform-feedback) for more information.
+
 ```c
 // Provided by VK_EXT_extended_dynamic_state3 with VK_EXT_transform_feedback, VK_EXT_shader_object with VK_EXT_transform_feedback
 void vkCmdSetRasterizationStreamEXT(
-    VkCommandBuffer commandBuffer,
-    uint32_t rasterizationStream);
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    rasterizationStream);
 ```
 
 ## Parameters

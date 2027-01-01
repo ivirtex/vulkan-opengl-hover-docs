@@ -2,15 +2,17 @@
 
 To record a non-indexed draw call, where the vertex count is based on a byte count read from a memory range and the passed in vertex stride parameter, call:
 
+> This functionality is superseded by [VK\_EXT\_transform\_feedback](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_transform_feedback.html). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-transform-feedback) for more information.
+
 ```c
 // Provided by VK_KHR_device_address_commands with VK_EXT_transform_feedback
 void vkCmdDrawIndirectByteCount2EXT(
-    VkCommandBuffer commandBuffer,
-    uint32_t instanceCount,
-    uint32_t firstInstance,
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    instanceCount,
+    uint32_t                                    firstInstance,
     const VkBindTransformFeedbackBuffer2InfoEXT* pCounterInfo,
-    uint32_t counterOffset,
-    uint32_t vertexStride);
+    uint32_t                                    counterOffset,
+    uint32_t                                    vertexStride);
 ```
 
 ## Parameters

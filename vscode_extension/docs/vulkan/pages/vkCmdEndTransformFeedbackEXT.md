@@ -2,7 +2,7 @@
 
 Transform feedback for specific transform feedback buffers is made inactive by calling:
 
-> This functionality is superseded by [vkCmdEndTransformFeedback2EXT](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#vkCmdEndTransformFeedback2EXT). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-buffer-commands) for more information.
+> This functionality is superseded by [VK\_EXT\_transform\_feedback](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_transform_feedback.html). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-transform-feedback) for more information.
 
 ```c
 // Provided by VK_EXT_transform_feedback

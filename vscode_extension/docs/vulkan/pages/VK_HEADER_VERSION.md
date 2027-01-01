@@ -5,7 +5,7 @@
 ```c
 // Provided by VK_VERSION_1_0
 // Version of this file
-#define VK_HEADER_VERSION 371
+#define VK_HEADER_VERSION 372
 ```
 
 ## See Also

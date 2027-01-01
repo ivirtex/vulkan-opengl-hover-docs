@@ -2,12 +2,14 @@
 
 To bind transform feedback memory ranges to a command buffer for use in subsequent drawing commands, call:
 
+> This functionality is superseded by [VK\_EXT\_transform\_feedback](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_transform_feedback.html). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-transform-feedback) for more information.
+
 ```c
 // Provided by VK_KHR_device_address_commands with VK_EXT_transform_feedback
 void vkCmdBindTransformFeedbackBuffers2EXT(
-    VkCommandBuffer commandBuffer,
-    uint32_t firstBinding,
-    uint32_t bindingCount,
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    firstBinding,
+    uint32_t                                    bindingCount,
     const VkBindTransformFeedbackBuffer2InfoEXT* pBindingInfos);
 ```
 

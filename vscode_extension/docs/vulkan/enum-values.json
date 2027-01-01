@@ -784,6 +784,7 @@
   "VK_DRIVER_ID_JUICE_PROPRIETARY": "```c\nVK_DRIVER_ID_JUICE_PROPRIETARY = 16\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nJuice Technologies, Inc.",
   "VK_DRIVER_ID_MESA_DORAJI": "```c\nVK_DRIVER_ID_MESA_DORAJI = 36\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nMesa open source project",
   "VK_DRIVER_ID_MESA_DOZEN": "```c\nVK_DRIVER_ID_MESA_DOZEN = 23\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nMesa open source project",
+  "VK_DRIVER_ID_MESA_ETNAVK": "```c\nVK_DRIVER_ID_MESA_ETNAVK = 37\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nMesa open source project",
   "VK_DRIVER_ID_MESA_GFXSTREAM": "```c\nVK_DRIVER_ID_MESA_GFXSTREAM = 29\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nMesa open source project",
   "VK_DRIVER_ID_MESA_HONEYKRISP": "```c\nVK_DRIVER_ID_MESA_HONEYKRISP = 26\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nMesa open source project",
   "VK_DRIVER_ID_MESA_KOSMICKRISP": "```c\nVK_DRIVER_ID_MESA_KOSMICKRISP = 28\n```\n\n[VkDriverId](https://docs.vulkan.org/refpages/latest/refpages/source/VkDriverId.html) · Vulkan 1.2\n\nMesa open source project",

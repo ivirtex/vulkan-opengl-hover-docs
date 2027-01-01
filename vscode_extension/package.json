@@ -2,7 +2,7 @@
   "name": "vulkan-hover-docs",
   "displayName": "Vulkan & OpenGL Hover Docs",
   "description": "Offline Vulkan and OpenGL documentation on hover in C and C++",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "repository": {
     "url": "https://github.com/ivirtex/vulkan-hover-docs"
   },

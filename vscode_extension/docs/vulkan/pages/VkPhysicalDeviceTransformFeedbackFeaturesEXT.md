@@ -2,13 +2,15 @@
 
 The `VkPhysicalDeviceTransformFeedbackFeaturesEXT` structure is defined as:
 
+> This functionality is superseded by [VK\_EXT\_transform\_feedback](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_transform_feedback.html). See [Legacy Functionality](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-transform-feedback) for more information.
+
 ```c
 // Provided by VK_EXT_transform_feedback
 typedef struct VkPhysicalDeviceTransformFeedbackFeaturesEXT {
-    VkStructureType sType;
-    void* pNext;
-    VkBool32 transformFeedback;
-    VkBool32 geometryStreams;
+    VkStructureType    sType;
+    void*              pNext;
+    VkBool32           transformFeedback;
+    VkBool32           geometryStreams;
 } VkPhysicalDeviceTransformFeedbackFeaturesEXT;
 ```
 

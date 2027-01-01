@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 - 2027-01-01
+
+- Updated Vulkan 1.4.372 documentation.
+
 ## 1.8.0 - 2026-12-15
 
 - Added offline desktop OpenGL hovers for core functions, constants, flag bits and legacy functions. Updates automatically discover the latest desktop version.
