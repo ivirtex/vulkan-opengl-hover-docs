@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # Trusted Publishing to the Visual Studio Marketplace
+      id-token: write # Trusted Publishing to both registries
     defaults:
       run:
         working-directory: vscode_extension
@@ -24,8 +24,4 @@ jobs:
         run: npx --yes @vscode/vsce@4 publish --oidc --skip-duplicate
 
       - name: Publish to Open VSX Registry
-        uses: HaaLeo/publish-vscode-extension@v2
-        with:
-            pat: ${{ secrets.OPEN_VSX_TOKEN }}
-            packagePath: vscode_extension
-
+        run: npx --yes ovsx@1 publish --trusted-publishing --skip-duplicate
